@@ -1,7 +1,7 @@
 Table of Contents 
 ====================
-* Installation * Software Dependencies 
-
+* Installation 
+* Software Dependencies 
 * FAQ's 
 
 <hr/> 
