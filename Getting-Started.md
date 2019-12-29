@@ -19,5 +19,7 @@ Table of Contents
 <hr/>
 
 ### Next
+* See next The CometX Tour
+* Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Home)
 
 <br/>
