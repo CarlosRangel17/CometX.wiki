@@ -1,16 +1,16 @@
 Table of Contents 
 ====================
-* Software Dependencies 
-* Installation Process
+* Installation * Software Dependencies 
+
 * FAQ's 
+
+<hr/> 
+
+### Installation 
 
 <hr/>
 
 ### Software Dependencies 
-
-<hr/> 
-
-### Installation Process
 
 <hr/>
 
