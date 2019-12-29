@@ -1,25 +1,25 @@
 Table of Contents 
 ====================
-* Installation 
-* Software Dependencies 
-* FAQ's 
+* Data Migration
+* Basic & Complex CRUD operations
+* Code-First, Domain-Driven Design
 
 <hr/> 
 
-### Installation 
+### Data Migration
 
 <hr/>
 
-### Software Dependencies 
+### Basic & Complex CRUD operations
 
 <hr/>
 
-### FAQ's
+### Code-First, Domain-Driven Design
 
 <hr/>
 
 ### Next
-* See next [The CometX Tour](https://github.com/CarlosRangel17/CometX/wiki/The-CometX-Tour)
+* See next [Future Plans](https://github.com/CarlosRangel17/CometX/wiki/Future-Plans)
 * Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Home)
 
 <br/>
