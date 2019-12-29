@@ -1,6 +1,3 @@
-# Home
-Welcome to CometX - the open-source, .NET ORM Framework that allows developers to interact with their SSMS data using .NET  Objects. 
-
 This wiki is the main source of documentation for **developers** working with (or contributing to) the CometX project. If this is your first time hearing about CometX, we recommend starting with the CometX website (coming soon). 
 
 ## Quick Navigation 
