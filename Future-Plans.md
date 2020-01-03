@@ -5,7 +5,7 @@ Table of Contents
 
 <hr/> 
 
-### Data Migration + Obfuscation 
+### Data Obfuscation 
 
 <hr/> 
 
