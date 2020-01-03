@@ -16,6 +16,8 @@ Table of Contents
 
 ### .NET Core 
 
+<hr/> 
+
 ### Next
 * Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Home)
 
