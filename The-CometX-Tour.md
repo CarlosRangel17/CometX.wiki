@@ -6,6 +6,11 @@ Table of Contents
 <hr/> 
 
 ### Library Guide
+CometX for .NET Framework consists of the following dlls: 
+* `CometX.Attributes`
+* `CometX.Entities`
+* `CometX.Repository`
+* `CometX.Service`
 
 <hr/>
 
