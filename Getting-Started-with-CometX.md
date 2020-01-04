@@ -1,0 +1,140 @@
+# Getting Started with CometX 
+
+### Overview
+1. Install .Net 
+2. Create your app 
+3. Add package reference to CometX and restore (update/download) the project packages.  
+4. Open your IDE (Visual Studio, VS Code, etc.)
+5. Data Access Demo 
+
+<hr/> 
+
+This is a quick start sample with minimal dependencies. It is meant to help new and seasoned .Net developers.
+
+This will take you through steps of connecting to a SQL Server instance and demonstrating the fundamental data accessing operations of CometX. 
+### 1. Install .Net
+CometX works with .Net Framework (from 4.5.1 upwards). You’ll need to have the .Net SDK installed.
+
+Not sure which .Net SDK to download? - choose .Net Framework 4.8.
+
+[Download .Net SDK](https://dotnet.microsoft.com/download)
+
+### 2. Create your app 
+Create a project using the .Net CLI (below) OR create a project in Visual Studio
+```
+dotnet new console -o CometXSample
+cd CometXSample
+```
+ 
+### Installation 
+The CometX project currently offers one package for users of .Net Framework (v4.5.1 or greater). See [Future Plans](https://github.com/CarlosRangel17/CometX/wiki/Future-Plans) for .Net Core packages. 
+
+To install the latest version, we strongly recommend that you use [NuGet](https://www.nuget.org/packages/CometX/) to add CometX to your project:
+
+``` 
+PM > Install-Package CometX -Version 1.6.2 
+```
+
+### What's included? 
+#### Main Libraries 
+| Project Source | Nuget Package | Description | 
+| --- | --- | --- |
+| CometX.Attributes | ![image](https://user-images.githubusercontent.com/11052295/71768303-9ec9e080-2eda-11ea-81f2-4b7eecb43294.png) |  |
+| CometX.Entities | ![image](https://user-images.githubusercontent.com/11052295/71768303-9ec9e080-2eda-11ea-81f2-4b7eecb43294.png) | Words, words, words |
+| CometX.Repository | ![image](https://user-images.githubusercontent.com/11052295/71768303-9ec9e080-2eda-11ea-81f2-4b7eecb43294.png) | Words, words, words |
+| CometX.Service | ![image](https://user-images.githubusercontent.com/11052295/71768303-9ec9e080-2eda-11ea-81f2-4b7eecb43294.png) | Words, words, words |
+
+### Data Access Demo
+#### Full sample code for Program.cs. See below for a fuller explanation of each step.
+```csharp
+using System;
+using CometX.Service;
+using CometX.Simulation.Models;
+
+namespace CometX.Simulation
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            try
+            {
+                // This sample shows how to connect to a SQL Server instance using CometXService 
+                // and perform basic data accessing operations.
+
+                // First we need to generate an instance of CometXService, using the connection key in our App.config 
+                // For this sample, we’ll use a custom connection key `SampleConnection`, but for your own project 
+                // you’ll need to configure your own App.config i.e. connection keys.
+                CometXService _service = new CometXService("SampleConnection");
+
+                // Retrieve all records from a table, to do that, we can execute the GetAll<T> method where 'T' is a 
+                // reference type class that must also match the table name in our database. 
+                // For this example, assume we have a table called "User" and we'd like to retrieve all records from the "User" table: 
+                var records = _service.GetAll<User>();
+                Console.WriteLine($"Number of Users: {records.Count}");
+
+                // Add a new record to a table, to do that, we can execute the Insert method where 'T' is a 
+                // reference type class that must also match the table name in our database. 
+                // For this example, assume we have a table called "User" and we'd like insert a new "User" record. 
+                User newUser = new User
+                {
+                    CreatedOn = DateTime.Now,
+                    Name = "Carlos Rangel",
+                    Password = "12345",
+                    IsActive = true
+                };
+
+                _service.Insert(newUser);
+
+                // Update a record 
+
+                // Delete a record 
+            }
+            catch (Exception ex)
+            {
+                string message = ex.Message;
+
+                while (ex.InnerException != null)
+                {
+                    ex = ex.InnerException;
+                    message += ex.Message;
+                }
+
+                throw new Exception(message);
+            }
+        } 
+    }
+}
+```
+
+```csharp
+
+using System;
+using CometX.Attributes;
+using CometX.Attributes.RelationalDBAttributes;
+
+namespace CometX.Simulation.Models
+{
+    public class User
+    {
+        [PrimaryKey]
+        public int Id { get; set; }
+        public DateTime CreatedOn { get; set; }
+        [DBColumn("FullName")]
+        public string Name { get; set; }
+        [PropertyNotMapped]
+        public string AvatarUrl { get; set; }
+        public string Password { get; set; }
+        [Flag]
+        public bool IsActive { get; set; }
+    }
+}
+```
+
+<hr/>
+
+### Next
+* See next [The CometX Tour](https://github.com/CarlosRangel17/CometX/wiki/The-CometX-Tour)
+* Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Home)
+
+<br/>
