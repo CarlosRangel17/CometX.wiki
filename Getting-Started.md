@@ -1,6 +1,7 @@
 Table of Contents 
 ====================
 * Installation 
+* What's included? 
 * Data Access Demo 
 * FAQ's 
 
@@ -14,6 +15,15 @@ To install the latest version, we strongly recommend that you use [NuGet](https:
 ``` 
 PM > Install-Package CometX -Version 1.6.2 
 ```
+
+### What's included? 
+#### Main Libraries 
+| Project Source | Nuget Package | Description | 
+| --- | --- | --- |
+| CometX.Attributes | - | Words, words, words |
+| CometX.Entities | - | Words, words, words |
+| CometX.Repository | - | Words, words, words |
+| CometX.Service | - | Words, words, words |
 
 ### Data Access Demo
 #### Full sample code for Program.cs. See below for a fuller explanation of each step.
