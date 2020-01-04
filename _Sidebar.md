@@ -4,8 +4,8 @@
 ### Overview
 
 * Get Started 
-  * What is CometX?
-  * Getting Started with CometX 
+  * [What is CometX?](https://github.com/CarlosRangel17/CometX/wiki/What-is-CometX%3F)
+  * [Getting Started with CometX](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX) 
   * Nugets
 * The CometX Tour 
 * Use Cases 
