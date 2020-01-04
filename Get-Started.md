@@ -29,7 +29,7 @@ As per the above figure, CometX fits between the business entities (domain class
 
 <hr/>
 
-# Quickstart Sample with CometX 
+# Getting Started with CometX 
 
 ### Overview
 1. Install .Net 
