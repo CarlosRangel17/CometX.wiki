@@ -1,12 +1,30 @@
-Table of Contents 
-====================
-* Installation 
-* What's included? 
-* Data Access Demo 
-* FAQ's 
+# Getting Started with CometX 
+### Overview
+This is a quick start sample with minimal dependencies. It is meant to help new and seasoned .Net developers.
 
+This will take you through steps of connecting to a SQL Server instance and demonstrating the fundamental data accessing operations of CometX. 
+
+1. Install .Net 
+2. Create your app 
+3. Add package reference to CometX and restore (update/download) the project packages.  
+4. Open your IDE (Visual Studio, VS Code, etc.)
+5. Data Access Demo 
 <hr/> 
 
+### 1. Install .Net
+CometX works with .Net Framework (from 4.5.1 upwards). You’ll need to have the .Net SDK installed.
+
+Not sure which .Net SDK to download? - choose .Net Framework 4.8.
+
+[Download .Net SDK](https://dotnet.microsoft.com/download)
+
+### 2. Create your app 
+Create a project using the .Net CLI (below) OR create a project in Visual Studio
+```
+dotnet new console -o CometXSample
+cd CometXSample
+```
+ 
 ### Installation 
 The CometX project currently offers one package for users of .Net Framework (v4.5.1 or greater). See [Future Plans](https://github.com/CarlosRangel17/CometX/wiki/Future-Plans) for .Net Core packages. 
 
@@ -111,14 +129,6 @@ namespace CometX.Simulation.Models
     }
 }
 ```
-
-<hr/>
-
-### Software Dependencies 
-
-<hr/>
-
-### FAQ's
 
 <hr/>
 
