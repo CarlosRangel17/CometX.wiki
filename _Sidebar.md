@@ -5,8 +5,16 @@
   * [Getting Started with CometX](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX) 
   * Nugets
 * 🚲 The CometX Tour 
+   * Library Guide
+   * FAQ's
 * 💡 Use Cases 
+   * Data Migration 
+   * Basic & Complex CRUD operations 
+   * Code-First, Domain-Driven Design 
 * 📓 Future Plans 
+   * Data Obfuscation 
+   * Seed Data
+   * Migrations
 <hr/> 
 
 ###
