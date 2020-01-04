@@ -1,6 +1,6 @@
 # Menu
 
-[🏡 Home](https://github.com/CarlosRangel17/CometX/wiki) 
+🏡 [Home](https://github.com/CarlosRangel17/CometX/wiki) 
 ### Overview
 
 * Get Started 
