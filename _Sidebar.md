@@ -1,20 +1,20 @@
 ### Main Menu
 * 🏡 [Home](https://github.com/CarlosRangel17/CometX/wiki) 
 * 🚀 [Get Started](https://github.com/CarlosRangel17/CometX/wiki/Get-Started) 
-  * [What is CometX?](https://github.com/CarlosRangel17/CometX/wiki/What-is-CometX%3F)
-  * [Getting Started with CometX](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX) 
-  * [Nugets](https://github.com/CarlosRangel17/CometX/wiki/Nuget-Packages)
+  * 1 | [What is CometX?](https://github.com/CarlosRangel17/CometX/wiki/What-is-CometX%3F)
+  * 2 | [Getting Started with CometX](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX) 
+  * 3 | [Nugets](https://github.com/CarlosRangel17/CometX/wiki/Nuget-Packages)
 * 🚲 The CometX Tour 
-   * Library Guide
-   * FAQ's
+   * 1| Library Guide
+   * 2| FAQ's
 * 💡 Use Cases 
-   * Data Migration 
-   * Basic & Complex CRUD operations 
-   * Code-First, Domain-Driven Design 
+   * 1| Data Migration 
+   * 2 | Basic & Complex CRUD operations 
+   * 3| Code-First, Domain-Driven Design 
 * 📓 Future Plans 
-   * Data Obfuscation 
-   * Seed Data
-   * Migrations
+   * 1 | Data Obfuscation 
+   * 2 | Seed Data
+   * 3 | Migrations
 <hr/> 
 
 ###
