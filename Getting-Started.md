@@ -1,4 +1,3 @@
-# Getting Started with CometX 
 ### Overview
 This is a quick start sample with minimal dependencies. It is meant to help new and seasoned .Net developers.
 
