@@ -30,6 +30,6 @@ As per the above figure, CometX fits between the business entities (domain class
 
 ### Next
 * See next [Getting Started with CometX](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX)
-* Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Home)
+* Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Get-Started)
 
 <br/>
