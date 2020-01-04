@@ -1,8 +1,8 @@
-# Navigation
+# Menu
 
 🏡 [Home](https://github.com/CarlosRangel17/CometX/wiki) 
 
-### Menu
+### Navigation Map
 
 * 🚀 [Get Started](https://github.com/CarlosRangel17/CometX/wiki/Get-Started) 
   * [What is CometX?](https://github.com/CarlosRangel17/CometX/wiki/What-is-CometX%3F)
