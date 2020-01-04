@@ -32,9 +32,6 @@ As per the above figure, CometX fits between the business entities (domain class
 # Getting Started with CometX 
 
 ### Overview
-This is a quick start sample with minimal dependencies. It is meant to help new and seasoned .Net developers.
-
-This will take you through steps of connecting to a SQL Server instance and demonstrating the fundamental data accessing operations of CometX. 
 ```
 1. Install .Net 
 2. Create your app 
@@ -44,6 +41,9 @@ This will take you through steps of connecting to a SQL Server instance and demo
 ```
 <hr/> 
 
+This is a quick start sample with minimal dependencies. It is meant to help new and seasoned .Net developers.
+
+This will take you through steps of connecting to a SQL Server instance and demonstrating the fundamental data accessing operations of CometX. 
 ### 1. Install .Net
 CometX works with .Net Framework (from 4.5.1 upwards). You’ll need to have the .Net SDK installed.
 
