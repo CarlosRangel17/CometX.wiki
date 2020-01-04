@@ -1,7 +1,3 @@
-# Main Menu
-
-
-
 ### Contents
 * 🏡 [Home](https://github.com/CarlosRangel17/CometX/wiki) 
 * 🚀 [Get Started](https://github.com/CarlosRangel17/CometX/wiki/Get-Started) 
