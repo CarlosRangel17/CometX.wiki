@@ -1,9 +1,9 @@
 ### Main Menu
 * 🏡 [Home](https://github.com/CarlosRangel17/CometX/wiki) 
 * 🚀 [Get Started](https://github.com/CarlosRangel17/CometX/wiki/Get-Started) 
-  * [What is CometX?](https://github.com/CarlosRangel17/CometX/wiki/Get-Started#what-is-cometx)
-  * [Getting Started with CometX](https://github.com/CarlosRangel17/CometX/wiki/Get-Started#getting-started-with-cometx) 
-  * [Nugets](https://github.com/CarlosRangel17/CometX/wiki/Get-Started#nuget-packages)
+  * [What is CometX?](https://github.com/CarlosRangel17/CometX/wiki/What-is-CometX%3F)
+  * [Getting Started with CometX](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX) 
+  * [Nugets](https://github.com/CarlosRangel17/CometX/wiki/Nuget-Packages)
 * 🚲 The CometX Tour 
    * Library Guide
    * FAQ's
