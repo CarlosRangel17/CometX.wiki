@@ -20,10 +20,10 @@ PM > Install-Package CometX -Version 1.6.2
 #### Main Libraries 
 | Project Source | Nuget Package | Description | 
 | --- | --- | --- |
-| CometX.Attributes | - | Words, words, words |
-| CometX.Entities | - | Words, words, words |
-| CometX.Repository | - | Words, words, words |
-| CometX.Service | - | Words, words, words |
+| CometX.Attributes | ![image](https://user-images.githubusercontent.com/11052295/71768303-9ec9e080-2eda-11ea-81f2-4b7eecb43294.png) |  |
+| CometX.Entities | ![image](https://user-images.githubusercontent.com/11052295/71768303-9ec9e080-2eda-11ea-81f2-4b7eecb43294.png) | Words, words, words |
+| CometX.Repository | ![image](https://user-images.githubusercontent.com/11052295/71768303-9ec9e080-2eda-11ea-81f2-4b7eecb43294.png) | Words, words, words |
+| CometX.Service | ![image](https://user-images.githubusercontent.com/11052295/71768303-9ec9e080-2eda-11ea-81f2-4b7eecb43294.png) | Words, words, words |
 
 ### Data Access Demo
 #### Full sample code for Program.cs. See below for a fuller explanation of each step.
