@@ -1,4 +1,4 @@
-# Menu
+# Main Menu
 
 🏡 [Home](https://github.com/CarlosRangel17/CometX/wiki) 
 
