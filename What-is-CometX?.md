@@ -1,4 +1,3 @@
-# What is CometX?
 ### Overview
 
 * About CometX 
