@@ -2,7 +2,7 @@
 
 🏡 [Home](https://github.com/CarlosRangel17/CometX/wiki) 
 
-### Navigation Map
+### Contents
 
 * 🚀 [Get Started](https://github.com/CarlosRangel17/CometX/wiki/Get-Started) 
   * [What is CometX?](https://github.com/CarlosRangel17/CometX/wiki/What-is-CometX%3F)
