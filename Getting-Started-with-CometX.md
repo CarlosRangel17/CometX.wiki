@@ -1,23 +1,23 @@
 ### Overview
-1. Install .Net 
-2. Create your app 
-3. Add package reference to CometX and restore (update/download) the project packages.  
-4. Open your IDE (Visual Studio, VS Code, etc.)
-5. Data Access Demo 
+* Install .Net 
+* Create your app 
+* Add package reference to CometX and restore (update/download) the project packages.  
+* Open your IDE (Visual Studio, VS Code, etc.)
+* Data Access Demo 
 
 <hr/> 
 
 This is a quick start sample with minimal dependencies. It is meant to help new and seasoned .Net developers.
 
 This will take you through steps of connecting to a SQL Server instance and demonstrating the fundamental data accessing operations of CometX. 
-### 1. Install .Net
+### Install .Net
 CometX works with .Net Framework (from 4.5.1 upwards). You’ll need to have the .Net SDK installed.
 
 Not sure which .Net SDK to download? - choose .Net Framework 4.8.
 
 [Download .Net SDK](https://dotnet.microsoft.com/download)
 
-### 2. Create your app 
+### Create your app 
 Create a project using the .Net CLI (below) OR create a project in Visual Studio
 ```
 dotnet new console -o CometXSample
