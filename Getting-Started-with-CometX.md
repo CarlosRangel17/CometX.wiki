@@ -1,5 +1,3 @@
-# Getting Started with CometX 
-
 ### Overview
 1. Install .Net 
 2. Create your app 
