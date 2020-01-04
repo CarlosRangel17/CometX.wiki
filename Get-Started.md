@@ -32,13 +32,12 @@ As per the above figure, CometX fits between the business entities (domain class
 # Getting Started with CometX 
 
 ### Overview
-```
 1. Install .Net 
 2. Create your app 
 3. Add package reference to CometX and restore (update/download) the project packages.  
 4. Open your IDE (Visual Studio, VS Code, etc.)
 5. Data Access Demo 
-```
+
 <hr/> 
 
 This is a quick start sample with minimal dependencies. It is meant to help new and seasoned .Net developers.
