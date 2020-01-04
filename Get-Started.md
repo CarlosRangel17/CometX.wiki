@@ -1,4 +1,11 @@
 # What is CometX?
+### Overview
+
+* About CometX 
+* Features
+<hr/> 
+
+### About CometX 
 CometX allows you to use your own domain classes to represent the model that CometX relies on to perform any number of data accessing requirements such as querying, change tracking, and updating functions. 
 
 CometX was built upon [Microsoft.Data.ApplicationBlocks](https://www.nuget.org/packages/Microsoft.ApplicationBlocks.Data/) with [Code First](https://www.entityframeworktutorial.net/code-first/what-is-code-first.aspx) practices in mind, which leverages a programming pattern referred to as "[convention over configuration](https://markheath.net/post/convention-over-configuration)" (or coding by convention)
@@ -10,7 +17,7 @@ The following figure illustrates where CometX fits into your application.
 
 As per the above figure, CometX fits between the business entities (domain classes) and the database. It saves data stored in the properties of business entities and also retrieves data from the database and converts it to business entities objects automatically. 
 
-## Features 
+### Features 
 * **Seamless "Plug-and-Play"**: CometX allows seamless connection to any server/database upon creating an instance of the `CometXRepository` class or `CometXService` class.   
 * **Domain-Driven Design Modelling**: CometX allows us to use our own domain classes to represent the model that CometX relies on to perform any number of data accessing requirements. 
 * **Data Annotations**: CometX offers data annotation tools to help configure any data mapping preferences. 
