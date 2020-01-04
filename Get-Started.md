@@ -9,7 +9,7 @@
 <hr/>
 
 ### Next
-* See next [Getting Started with CometX](https://github.com/CarlosRangel17/CometX/wiki/The-CometX-Tour)
+* See next [The CometX Tour](https://github.com/CarlosRangel17/CometX/wiki/The-CometX-Tour)
 * Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Home)
 
 <br/>
