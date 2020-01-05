@@ -1,9 +1,12 @@
-### Contents
+### Overview
 
-| Page| Description | 
+| #| Page Contents| 
 | --- | --- | 
-| [Library Guide](https://github.com/CarlosRangel17/CometX/wiki/Library-Guide) |  | 
-| [FAQ's](https://github.com/CarlosRangel17/CometX/wiki/Library-Guide-FAQs) | | 
+| 1 | **[Library Guide](https://github.com/CarlosRangel17/CometX/wiki/Library-Guide)** <br/> Learn about the core and utility libraries of CometX. Here you are guided through the features of each library. 
+| 2 | **[FAQ's](https://github.com/CarlosRangel17/CometX/wiki/CometX-Tour-FAQs)** <br/> This is a quick start sample using CometX with minimal dependencies. Here you are guided through steps of connecting a SQL Server instance and demonstrating the fundamental data accessing operations of CometX. | 
+
+<hr/>
+
 
 <hr/>
 
