@@ -24,7 +24,7 @@ PM > Install-Package CometX -Version 1.6.2
 <hr/> 
 
 ### Next 
-* See next [Nugets](https://github.com/CarlosRangel17/CometX/wiki/Nuget-Packages)
+* See next [The CometX Tour](https://github.com/CarlosRangel17/CometX/wiki/The-CometX-Tour)
 * Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Get-Started)
 
 <br/>
