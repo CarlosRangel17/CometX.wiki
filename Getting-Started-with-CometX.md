@@ -4,39 +4,39 @@
 * Add package reference to CometX and restore (update/download) the project packages.  
 * Open your IDE (Visual Studio, VS Code, etc.)
 * Data Access Demo 
-* Demo - Full Explanation
+* Demo Code - Full Explanation
 
 <hr/> 
 
 This is a quick start sample with minimal dependencies. It is meant to help new and seasoned .Net developers.
 
 This will take you through steps of connecting to a SQL Server instance and demonstrating the fundamental data accessing operations of CometX. 
-### Install .Net
+### 1. Install .Net
 CometX works with .Net Framework (from 4.5.1 upwards). You’ll need to have the .Net SDK installed.
 
 Not sure which .Net SDK to download? - choose .Net Framework 4.8.
 
 [Download .Net SDK](https://dotnet.microsoft.com/download)
 
-### Create your app 
+### 2. Create your app 
 Create a project using the .Net CLI (below) OR create a project in Visual Studio
 ```
 dotnet new console -o CometXSample
 cd CometXSample
 ```
 
-### Add package reference to CometX and restore (update/download) the project packages.  
+### 3. Add package reference to CometX and restore (update/download) the project packages.  
 ```
 dotnet add package Install-Package CometX -Version 1.6.2 
 dotnet restore
 ```
 
-### Open your IDE (VS Code, Visual Studio etc)
+### 4. Open your IDE (VS Code, Visual Studio etc)
 Visual Studio Code or Visual Studio are both good choices for .Net development. Other good IDE’s are also available (Jet Brains Rider for instance). 
 
 Now, open the Program.cs file in the editor.
 
-### Data Access Demo
+### 5. Data Access Demo
 #### Full sample code for Program.cs. See below for a fuller explanation of each step.
 ```csharp
 using System;
@@ -159,9 +159,8 @@ namespace CometX.Simulation
     }
 }
 ```
-
-#### Demo Code Full-explanation 
-##### Define the 'User' domain class 
+### 6. Demo Code - Full Explanation 
+#### Define the 'User' domain class 
 
 For this example, we will be using a DDD (Domain-Driven Design) to interact with our database tables and will require a domain class reference to work with in our demo; further, a domain class reference will allow CometX the ability to map SQL query return-values to .Net properties defined in an entity class.
 
@@ -214,7 +213,7 @@ namespace CometX.Simulation.Models
 
 Create a new C# file called `User.cs` under the folderspace `Simulation/Models` and paste the above class definition into your `User.cs` file. 
 
-##### Let's begin demonstration with the Program.cs 
+#### Begin demo with the Program.cs 
 First, we need to add our required namespaces for CometX:
 
 ```
