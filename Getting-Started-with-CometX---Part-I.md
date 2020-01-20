@@ -37,7 +37,7 @@ Now, open the Program.cs file in the editor.
 <hr/>
 
 ### Next
-* See next [Getting Started with CometX - Part II](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-PartII)
+* See next [Getting Started with CometX - Part II](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II)
 * Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Get-Started)
 
 <br/>
