@@ -9,7 +9,7 @@
     * [Retrieving 'User' domain record(s)](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#retrieving-user-domain-records)
     * [Update a 'User' domain record](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#update-a-user-domain-record) 
     * [Adding a 'User' domain record](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#adding-a-user-domain-record)
-    * [Mark the 'User' domain record active/inactive](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#mark-the-user-domain-record-active-inactive)
+    * [Mark the 'User' domain record active/inactive](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#mark-the-user-domain-record-activeinactive)
     * [Retrieve an existing 'User' domain record by Id](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#retrieve-an-existing-user-domain-record-by-id)
     * [Delete an existing 'User' domain record](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#delete-an-existing-user-domain-record)
     * [Check if record(s) exist on an existing 'User' domain table](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#check-if-records-exist-on-an-existing-user-domain-table)
