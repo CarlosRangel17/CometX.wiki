@@ -4,15 +4,15 @@
      * [User.cs](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#usercs) 
      * [Program.cs](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#programcs) 
 * Demo Code - Full Explanation
-    * [Define the 'User' domain class]
-    * [Begin using CometXService with Program.cs 
-    * [Retrieving 'User' domain record(s)  
-    * [Update a 'User' domain record 
-    * [Adding a 'User' domain record  
-    * [Mark the 'User' domain record active/inactive 
-    * [Retrieve an existing 'User' domain record by Id 
-    * [Delete an existing 'User' domain record 
-    * [Check if record(s) exist on an existing 'User' domain table 
+    * [Define the 'User' domain class](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#define-the-user-domain-class)
+    * [Begin using CometXService with Program.cs](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#begin-using-cometxservice-with-programcs)
+    * [Retrieving 'User' domain record(s)](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#retrieving-user-domain-records)
+    * [Update a 'User' domain record](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#update-a-user-domain-record) 
+    * [Adding a 'User' domain record](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#adding-a-user-domain-record)
+    * [Mark the 'User' domain record active/inactive](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#mark-the-user-domain-record-active-inactive)
+    * [Retrieve an existing 'User' domain record by Id](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#retrieve-an-existing-user-domain-record-by-id)
+    * [Delete an existing 'User' domain record](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#delete-an-existing-user-domain-record)
+    * [Check if record(s) exist on an existing 'User' domain table](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#check-if-records-exist-on-an-existing-user-domain-table)
 <hr/> 
 
 ### 5. Data Access Demo - Full Sample 
