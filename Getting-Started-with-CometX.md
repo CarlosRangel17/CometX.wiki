@@ -38,6 +38,30 @@ Now, open the Program.cs file in the editor.
 ### Data Access Demo
 #### Full sample code for Program.cs. See below for a fuller explanation of each step.
 ```csharp
+
+using System;
+using CometX.Attributes;
+using CometX.Attributes.RelationalDBAttributes;
+
+namespace CometX.Simulation.Models
+{
+    public class User
+    {
+        [PrimaryKey]
+        public int Id { get; set; }
+        public DateTime CreatedOn { get; set; }
+        [DBColumn("FullName")]
+        public string Name { get; set; }
+        [PropertyNotMapped]
+        public string AvatarUrl { get; set; }
+        public string Password { get; set; }
+        [Flag]
+        public bool IsActive { get; set; }
+    }
+}
+```
+
+```csharp
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -155,30 +179,6 @@ namespace CometX.Simulation
                 throw new Exception(message);
             }
         } 
-    }
-}
-```
-
-```csharp
-
-using System;
-using CometX.Attributes;
-using CometX.Attributes.RelationalDBAttributes;
-
-namespace CometX.Simulation.Models
-{
-    public class User
-    {
-        [PrimaryKey]
-        public int Id { get; set; }
-        public DateTime CreatedOn { get; set; }
-        [DBColumn("FullName")]
-        public string Name { get; set; }
-        [PropertyNotMapped]
-        public string AvatarUrl { get; set; }
-        public string Password { get; set; }
-        [Flag]
-        public bool IsActive { get; set; }
     }
 }
 ```
