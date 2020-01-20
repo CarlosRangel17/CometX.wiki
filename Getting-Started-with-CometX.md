@@ -30,7 +30,7 @@ dotnet add package Install-Package CometX -Version 1.6.2
 dotnet restore
 ```
 
-### 4. Open your IDE (VS Code, Visual Studio etc)
+### Open your IDE (VS Code, Visual Studio etc)
 Visual Studio Code or Visual Studio are both good choices for .Net development. Other good IDE’s are also available (Jet Brains Rider for instance). 
 
 Now, open the Program.cs file in the editor.
