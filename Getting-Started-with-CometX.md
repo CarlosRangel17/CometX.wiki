@@ -68,6 +68,12 @@ namespace CometX.Simulation
                 List<User> users = _service.GetAll<User>();
                 Console.WriteLine($"Number of Users: {users.Count}");
 
+                // Retrieve a sorted list of records from a table, to do that, we can execute the GetSortedTable<T>
+                // method where 'T' is a reference type class that must also match the table name in our database. 
+                // Additionally, you can specify the direction, column, and query condition for a curated result list. 
+                users = _service.GetSortedTable<User>(SortDirection.Descending, "Id", x => x.IsActive == true);
+                Console.WriteLine($"Number of active Users: {users.Count}");
+
                 // Retrieve the 1st record from a table, to do that, we can execute the FirstOrDefault<T> method 
                 // where 'T' is a reference type class that must also match the table name in our database. 
                 User firstUser = _service.FirstOrDefault<User>();
@@ -213,7 +219,7 @@ namespace CometX.Simulation.Models
 
 Create a new C# file called `User.cs` under the folderspace `Simulation/Models` and paste the above class definition into your `User.cs` file. 
 
-#### Begin demo with the Program.cs 
+#### Start demo with the Program.cs 
 First, we need to add our required namespaces for CometX:
 
 ```
@@ -228,10 +234,16 @@ For this sample, we'll use a predefined connection string key 'SampleConnection'
 CometXService _service = new CometXService("SampleConnection");
 ```
 
-Next, we can begin retrieving records from the `dbo.User` table:
+#### Retrieving 'User' domain record(s)
+Next, we can begin retrieving records from the `dbo.User` table using the `GetAll<T>` method:
 ```csharp
 List<User> users = _service.GetAll<User>();
 Console.WriteLine($"Number of Users: {users.Count}");
+```
+If we wanted to query for a sorted list of `dbo.User` records, we could use the `GetSortedTable<T>` method:
+```csharp
+_service.GetSortedTable<User>(SortDirection.Descending, "Id", x => x.CreatedOn == newUser.CreatedOn);
+
 ```
 If we wanted to retrieve the first record from the `dbo.User` table, we could use the `FirstOrDefault<T>` method:
 ```csharp
@@ -242,6 +254,8 @@ Console.WriteLine("First user record:\n",
      $"Password:{firstUser.Password}\n",
      $"IsActive:{firstUser.IsActive}\n");
 ```
+#### Adding a 'User' domain record 
+
 
 <hr/>
 
