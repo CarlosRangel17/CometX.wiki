@@ -186,7 +186,7 @@ namespace CometX.Simulation
 <hr/>
 
 ### Next
-* See next [Nuget](https://github.com/CarlosRangel17/CometX/wiki/Nuget-Packages)
+* See next [Nugets](https://github.com/CarlosRangel17/CometX/wiki/Nuget-Packages)
 * Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Get-Started)
 
 <br/>
