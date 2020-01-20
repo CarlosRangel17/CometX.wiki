@@ -9,7 +9,10 @@
     * Retrieving 'User' domain record(s)  
     * Update a 'User' domain record 
     * Adding a 'User' domain record  
-
+    * Mark the 'User' domain record active/inactive 
+    * Retrieve an existing 'User' domain record by Id 
+    * Delete an existing 'User' domain record 
+    * Check if record(s) exist on an existing 'User' domain table 
 <hr/> 
 
 ### 5. Data Access Demo - Full Sample 
@@ -137,14 +140,23 @@ namespace CometX.Simulation
                     $"Password:{existingUser.Password}\n",
                     $"IsActive:{existingUser.IsActive}\n");
 
-                // Mark an existing record active/inactive on a table when you use the [Flag] attribute;
-                // this attribute is defined in the CometX.Attributes library. 
+                // Mark an existing record active/inactive on a table when you use the 'IsActive' property
+                // in your DDD. 
                 // To perform the MarkActive feature, we can execute the MarkActive method which follows 
                 // the 'T' reference type class convention.
                 Console.WriteLine("Existing user active status:\n",
                     $"Name:{existingUser.Name}\n",
                     $"IsActive:{existingUser.IsActive}\n");
                 _service.MarkActive<User>(existingUser.Id);
+
+                // Mark an existing record active/inactive on a table when you use the [Flag] attribute;
+                // this attribute is defined in the CometX.Attributes library. 
+                // To perform the MarkActive feature, we can execute the MarkActiveByKey method which follows 
+                // the 'T' reference type class convention.
+                Console.WriteLine("Existing user active status:\n",
+                    $"Name:{existingUser.Name}\n",
+                    $"IsActive:{existingUser.IsActive}\n");
+                _service.MarkActiveByKey<User>(existingUser.Id);
 
                 // Retrieve an existing record by Id when you follow a CometX-recommended DDD, which
                 // advocates defining a class proeprty: Id, and is understood as the [PrimaryKey] property. 
@@ -308,9 +320,54 @@ Console.WriteLine("Update existing user:\n",
     $"IsActive:{existingUser.IsActive}\n");
 ``` 
 
-#### Update a 'User' domain record 
-Next, we can update an existing 'User' record using the `Update<T>` method. For this example, we can use the `GetSortedTable<T>` method to query for a sorted `dbo.User` list, then grab the latest record to update:
+#### Mark the 'User' domain record active/inactive
+Next, when you use the `IsActive` property in your DDD, we are able to update that property on an existing 'User' record with the `MarkActive<T>` method. For this example, we can use the existingUser variable to toggle the `IsActive` property:
 ```csharp
+Console.WriteLine("Existing user active status:\n",
+    $"Name:{existingUser.Name}\n",
+    $"IsActive:{existingUser.IsActive}\n");
+_service.MarkActive<User>(existingUser.Id);
+```
+
+If you are not using the `IsActive` property in your DDD, but would still like to toggle a boolean property this way, use the `[Flag]` attribute on one of your properties and be sure to indicate a `[PrimaryKey]` property;
+To perform this feature, we can use the `MarkActiveByKey<T>` method; note, the primary key value must be provided when using this method:
+```csharp
+[Flag]
+public bool IsActive { get; set; }
+```
+```csharp
+Console.WriteLine("Existing user active status:\n",
+    $"Name:{existingUser.Name}\n",
+    $"IsActive:{existingUser.IsActive}\n");
+_service.MarkActiveByKey<User>(existingUser.Id);
+```
+#### Retrieve an existing 'User' domain record by Id 
+Next, we can retrieve an existing 'User' record by property `Id` using the `GetById<T>` method. 
+```csharp
+existingUser = _service.GetById<User>(existingUser.Id);
+Console.WriteLine("Existing user active latest status:\n",
+    $"Name:{existingUser.Name}\n",
+    $"IsActive:{existingUser.IsActive}\n");
+```
+
+#### Delete an existing 'User' domain record 
+Next, we can delete an existing 'User' record using the `Delete<T>` method; note, to use this method we must indicate the `[PrimaryKey]` attribute on our domain reference class:
+##### User domain class 
+```csharp
+[PrimaryKey]
+public int Id { get; set; }
+```
+```csharp
+_service.Delete(existingUser);
+```
+#### Check if record(s) exist on an existing 'User' domain table 
+Finally, check if any record(s) exist when you use the `Any<T>` method. Using this method, we can provide a specific lambda condition upon querying the DB:
+```csharp
+bool userExists = _service.Any<User>(x => x.Id == existingUser.Id);
+Console.WriteLine("Check if user exists:\n",
+    $"User Id:{existingUser.Id}\n",
+    $"Exists:{userExists}\n");
+```
 <hr/> 
 
 ### Next 
