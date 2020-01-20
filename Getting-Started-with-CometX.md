@@ -4,7 +4,7 @@
 * Add package reference to CometX and restore (update/download) the project packages.  
 * Open your IDE (Visual Studio, VS Code, etc.)
 * Data Access Demo 
-* Data Access Demo - Full Explanation
+* Demo - Full Explanation
 
 <hr/> 
 
