@@ -38,30 +38,6 @@ Now, open the Program.cs file in the editor.
 ### Data Access Demo
 #### Full sample code for Program.cs. See below for a fuller explanation of each step.
 ```csharp
-
-using System;
-using CometX.Attributes;
-using CometX.Attributes.RelationalDBAttributes;
-
-namespace CometX.Simulation.Models
-{
-    public class User
-    {
-        [PrimaryKey]
-        public int Id { get; set; }
-        public DateTime CreatedOn { get; set; }
-        [DBColumn("FullName")]
-        public string Name { get; set; }
-        [PropertyNotMapped]
-        public string AvatarUrl { get; set; }
-        public string Password { get; set; }
-        [Flag]
-        public bool IsActive { get; set; }
-    }
-}
-```
-
-```csharp
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -181,6 +157,90 @@ namespace CometX.Simulation
         } 
     }
 }
+```
+
+#### Demo Code Full-explanation 
+##### Define the 'User' domain class 
+
+For this example, we will be using a DDD (Domain-Driven Design) to interact with our database tables and will require a domain class reference to work with in our demo; further, a domain class reference will allow CometX the ability to map SQL query return-values to .Net properties defined in an entity class.
+
+Let's assume our database contains a table definition for `dbo.User` with the following properties: 
+```sql
+/****** Object:  Table [dbo].[User]    Script Date: 1/19/2020 8:59:06 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[User](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CreatedOn] [datetime] NOT NULL,
+	[FullName] [varchar](150) NOT NULL,
+	[Password] [varchar](50) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+```
+
+Using CometX, we can leverage a defined entity class (or domain) to interface with our SQL database table `dbo.User`: 
+```csharp
+using System;
+using CometX.Attributes;
+using CometX.Attributes.RelationalDBAttributes;
+
+namespace CometX.Simulation.Models
+{
+    public class User
+    {
+        [PrimaryKey]
+        public int Id { get; set; }
+        public DateTime CreatedOn { get; set; }
+        [DBColumn("FullName")]
+        public string Name { get; set; }
+        [PropertyNotMapped]
+        public string AvatarUrl { get; set; }
+        public string Password { get; set; }
+        [Flag]
+        public bool IsActive { get; set; }
+    }
+}
+```
+
+Create a new C# file called `User.cs` under the folderspace `Simulation/Models` and paste the above class definition into your `User.cs` file. 
+
+##### Let's begin demonstration with the Program.cs 
+First, we need to add our required namespaces for CometX:
+
+```
+using CometX.Service;
+using CometX.Entities.TableEntity;
+using CometX.Simulation.Models // Reference to our custom defined domain/model folder 
+```
+
+The next step is to create an instance of `CometXService` with a connection string key; this is defined in your applicable `Web.config` or `App.config` file. 
+For this sample, we'll use a predefined connection string key 'SampleConnection', but for your own project you'll need to configure your own `Web.config` or `App config` files. 
+```csharp
+CometXService _service = new CometXService("SampleConnection");
+```
+
+Next, we can begin retrieving records from the `dbo.User` table:
+```csharp
+List<User> users = _service.GetAll<User>();
+Console.WriteLine($"Number of Users: {users.Count}");
+```
+If we wanted to retrieve the first record from the `dbo.User` table, we could use the `FirstOrDefault<T>` method:
+```csharp
+User firstUser = _service.FirstOrDefault<User>();
+_service.Update(firstUser);
+Console.WriteLine("First user record:\n",
+     $"Name:{firstUser.Name}\n",
+     $"Password:{firstUser.Password}\n",
+     $"IsActive:{firstUser.IsActive}\n");
 ```
 
 <hr/>
