@@ -4,7 +4,7 @@
 
 <hr/> 
 
-### 1. Data Access Demo - Full Sample 
+### 5. Data Access Demo - Full Sample 
 #### Full sample code for Program.cs. See below for a fuller explanation of each step.
 ```csharp
 using System;
@@ -133,7 +133,7 @@ namespace CometX.Simulation
     }
 }
 ```
-### 2. Demo Code - Full Explanation 
+### 6. Demo Code - Full Explanation 
 #### Define the 'User' domain class 
 
 For this example, we will be using a DDD (Domain-Driven Design) to interact with our database tables and will require a domain class reference to work with in our demo; further, a domain class reference will allow CometX the ability to map SQL query return-values to .Net properties defined in an entity class.
@@ -227,4 +227,7 @@ Console.WriteLine("First user record:\n",
 <hr/> 
 
 ### Next 
-* 
+* See next [Nugets](https://github.com/CarlosRangel17/CometX/wiki/Nuget-Packages)
+* Go [Back](https://github.com/CarlosRangel17/CometX/wiki/Get-Started)
+
+<br/>
