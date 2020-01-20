@@ -1,11 +1,62 @@
 ### Overview 
 * Data Access Demo - Full Sample
+     * User.sql
+     * User.cs 
+     * Program.cs 
 * Demo Code - Full Explanation
+    * Define the 'User' domain class 
+    * Begin using CometXService with Program.cs 
+    * Retrieving 'User' domain record(s)  
+    * Update a 'User' domain record 
+    * Adding a 'User' domain record  
 
 <hr/> 
 
 ### 5. Data Access Demo - Full Sample 
-#### Full sample code for Program.cs. See below for a fuller explanation of each step.
+#### Full sample code for User.sql, User.cs, and Program.cs. See below for a fuller explanation of each step.
+```sql
+/****** Object:  Table [dbo].[User]    Script Date: 1/19/2020 8:59:06 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[User](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CreatedOn] [datetime] NOT NULL,
+	[FullName] [varchar](150) NOT NULL,
+	[Password] [varchar](50) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+```
+```csharp
+using System;
+using CometX.Attributes;
+using CometX.Attributes.RelationalDBAttributes;
+
+namespace CometX.Simulation.Models
+{
+    public class User
+    {
+        [PrimaryKey]
+        public int Id { get; set; }
+        public DateTime CreatedOn { get; set; }
+        [DBColumn("FullName")]
+        public string Name { get; set; }
+        [PropertyNotMapped]
+        public string AvatarUrl { get; set; }
+        public string Password { get; set; }
+        [Flag]
+        public bool IsActive { get; set; }
+    }
+}
+```
 ```csharp
 using System;
 using System.Linq;
@@ -32,15 +83,17 @@ namespace CometX.Simulation
 
                 // Retrieve all records from a table, to do that, we can execute the GetAll<T> method where 'T' is a 
                 // reference type class that must also match the table name in our database. 
-                // For this example, assume we have a table called "User" and we'd like to retrieve all records from the "User" table: 
-                List<User> users = _service.GetAll<User>();
-                Console.WriteLine($"Number of Users: {users.Count}");
+                // For this example, assume we have a table called "User" and we'd like to retrieve all records from the "User" table
+                // where the 'IsActive' field is true. Note this lambda conditional statement is optional. 
+                List<User> users = _service.GetAll<User>(x => x.IsActive == true);
+                Console.WriteLine($"Number of active Users: {users.Count}");
 
                 // Retrieve a sorted list of records from a table, to do that, we can execute the GetSortedTable<T>
                 // method where 'T' is a reference type class that must also match the table name in our database. 
-                // Additionally, you can specify the direction, column, and query condition for a curated result list. 
+                // Additionally, you can specify the direction, column, and (optional) query condition for a curated 
+                // result list. 
                 users = _service.GetSortedTable<User>(SortDirection.Descending, "Id", x => x.IsActive == true);
-                Console.WriteLine($"Number of active Users: {users.Count}");
+                Console.WriteLine($"Number of sorted, active Users: {users.Count}");
 
                 // Retrieve the 1st record from a table, to do that, we can execute the FirstOrDefault<T> method 
                 // where 'T' is a reference type class that must also match the table name in our database. 
@@ -185,9 +238,9 @@ namespace CometX.Simulation.Models
 }
 ```
 
-Create a new C# file called `User.cs` under the folderspace `Simulation/Models` and paste the above class definition into your `User.cs` file. 
+Create a new C# file called `User.cs` under the folder space `Simulation/Models` and paste the above class definition into your `User.cs` file. 
 
-#### Start demo with the Program.cs 
+#### Begin using CometXService with Program.cs 
 First, we need to add our required namespaces for CometX:
 
 ```
@@ -196,34 +249,68 @@ using CometX.Entities.TableEntity;
 using CometX.Simulation.Models // Reference to our custom defined domain/model folder 
 ```
 
-The next step is to create an instance of `CometXService` with a connection string key; this is defined in your applicable `Web.config` or `App.config` file. 
+The next step is to create an instance of `CometXService` with a connection string key - this is defined in your `Web.config` or `App.config` file (determine your applicable config file at your discretion). 
 For this sample, we'll use a predefined connection string key 'SampleConnection', but for your own project you'll need to configure your own `Web.config` or `App config` files. 
 ```csharp
 CometXService _service = new CometXService("SampleConnection");
 ```
 
-#### Retrieving 'User' domain record(s)
-Next, we can begin retrieving records from the `dbo.User` table using the `GetAll<T>` method:
+#### Retrieving 'User' domain record(s) 
+Next, we can begin retrieving records from the `dbo.User` table using the `GetAll<T>` method. Additionally, we have the option to provide a conditional lambda statement to filter the return list upon querying the DB:
 ```csharp
-List<User> users = _service.GetAll<User>();
-Console.WriteLine($"Number of Users: {users.Count}");
+List<User> users = _service.GetAll<User>(x => x.IsActive == true);
+Console.WriteLine($"Number of active Users: {users.Count}");
 ```
 If we wanted to query for a sorted list of `dbo.User` records, we could use the `GetSortedTable<T>` method:
 ```csharp
-_service.GetSortedTable<User>(SortDirection.Descending, "Id", x => x.CreatedOn == newUser.CreatedOn);
-
+_service.GetSortedTable<User>(SortDirection.Descending, "Id", x => x.IsActive == true);
+Console.WriteLine($"Number of sorted, active Users: {users.Count}");
 ```
 If we wanted to retrieve the first record from the `dbo.User` table, we could use the `FirstOrDefault<T>` method:
 ```csharp
 User firstUser = _service.FirstOrDefault<User>();
-_service.Update(firstUser);
 Console.WriteLine("First user record:\n",
      $"Name:{firstUser.Name}\n",
      $"Password:{firstUser.Password}\n",
      $"IsActive:{firstUser.IsActive}\n");
 ```
 #### Adding a 'User' domain record 
+Next, we can add a new 'User' record using the `Insert<T>` method. Note that we have commented out the `Id` property because the `Id` property is defined as the `IDENTITY` column in our DB and will auto-increment once inserted:
+```csharp
+User newUser = new User
+{
+    //Id = 0,
+    CreatedOn = DateTime.Now,
+    Name = "Carlos Rangel",
+    Password = "12345",
+    IsActive = false
+};
 
+_service.Insert(newUser);
+Console.WriteLine("Insert new user:\n", 
+    $"Name:{newUser.Name}\n",
+    $"Password:{newUser.Password}\n",
+    $"IsActive:{newUser.IsActive}\n");
+``` 
+
+#### Update a 'User' domain record 
+Next, we can update an existing 'User' record using the `Update<T>` method. For this example, we can use the `GetSortedTable<T>` method to query for a sorted `dbo.User` list, then grab the latest record to update:
+```csharp
+List<User> existingUsers = _service.GetSortedTable<User>(SortDirection.Descending, "Id", x => x.CreatedOn == newUser.CreatedOn);
+User existingUser = existingUsers.FirstOrDefault();
+existingUser.Password = "56789";
+existingUser.Name = "Carlos Ramon Rangel";
+
+_service.Update(existingUser);
+Console.WriteLine("Update existing user:\n",
+    $"Name:{existingUser.Name}\n",
+    $"Password:{existingUser.Password}\n",
+    $"IsActive:{existingUser.IsActive}\n");
+``` 
+
+#### Update a 'User' domain record 
+Next, we can update an existing 'User' record using the `Update<T>` method. For this example, we can use the `GetSortedTable<T>` method to query for a sorted `dbo.User` list, then grab the latest record to update:
+```csharp
 <hr/> 
 
 ### Next 
