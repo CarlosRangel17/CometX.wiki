@@ -1,22 +1,24 @@
 ### Overview 
 * Data Access Demo - Full Sample
-     * User.sql
-     * User.cs 
-     * Program.cs 
+     * [User.sql](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#usersql)
+     * [User.cs](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#usercs) 
+     * [Program.cs](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#programcs) 
 * Demo Code - Full Explanation
-    * Define the 'User' domain class 
-    * Begin using CometXService with Program.cs 
-    * Retrieving 'User' domain record(s)  
-    * Update a 'User' domain record 
-    * Adding a 'User' domain record  
-    * Mark the 'User' domain record active/inactive 
-    * Retrieve an existing 'User' domain record by Id 
-    * Delete an existing 'User' domain record 
-    * Check if record(s) exist on an existing 'User' domain table 
+    * [Define the 'User' domain class]
+    * [Begin using CometXService with Program.cs 
+    * [Retrieving 'User' domain record(s)  
+    * [Update a 'User' domain record 
+    * [Adding a 'User' domain record  
+    * [Mark the 'User' domain record active/inactive 
+    * [Retrieve an existing 'User' domain record by Id 
+    * [Delete an existing 'User' domain record 
+    * [Check if record(s) exist on an existing 'User' domain table 
 <hr/> 
 
 ### 5. Data Access Demo - Full Sample 
 #### Full sample code for User.sql, User.cs, and Program.cs. See below for a fuller explanation of each step.
+
+##### User.sql
 ```sql
 /****** Object:  Table [dbo].[User]    Script Date: 1/19/2020 8:59:06 PM ******/
 SET ANSI_NULLS ON
@@ -38,6 +40,8 @@ PRIMARY KEY CLUSTERED
 ) ON [PRIMARY]
 GO
 ```
+
+##### User.cs
 ```csharp
 using System;
 using CometX.Attributes;
@@ -60,6 +64,7 @@ namespace CometX.Simulation.Models
     }
 }
 ```
+##### Program.cs
 ```csharp
 using System;
 using System.Linq;
@@ -204,6 +209,7 @@ namespace CometX.Simulation
 For this example, we will be using a DDD (Domain-Driven Design) to interact with our database tables and will require a domain class reference to work with in our demo; further, a domain class reference will allow CometX the ability to map SQL query return-values to .Net properties defined in an entity class.
 
 Let's assume our database contains a table definition for `dbo.User` with the following properties: 
+##### User.sql
 ```sql
 /****** Object:  Table [dbo].[User]    Script Date: 1/19/2020 8:59:06 PM ******/
 SET ANSI_NULLS ON
@@ -227,6 +233,7 @@ GO
 ```
 
 Using CometX, we can leverage a defined entity class (or domain) to interface with our SQL database table `dbo.User`: 
+##### User.cs
 ```csharp
 using System;
 using CometX.Attributes;
@@ -331,10 +338,12 @@ _service.MarkActive<User>(existingUser.Id);
 
 If you are not using the `IsActive` property in your DDD, but would still like to toggle a boolean property this way, use the `[Flag]` attribute on one of your properties and be sure to indicate a `[PrimaryKey]` property;
 To perform this feature, we can use the `MarkActiveByKey<T>` method; note, the primary key value must be provided when using this method:
+##### User.cs
 ```csharp
 [Flag]
 public bool IsActive { get; set; }
 ```
+##### Program.cs
 ```csharp
 Console.WriteLine("Existing user active status:\n",
     $"Name:{existingUser.Name}\n",
@@ -352,11 +361,12 @@ Console.WriteLine("Existing user active latest status:\n",
 
 #### Delete an existing 'User' domain record 
 Next, we can delete an existing 'User' record using the `Delete<T>` method; note, to use this method we must indicate the `[PrimaryKey]` attribute on our domain reference class:
-##### User domain class 
+##### User.cs
 ```csharp
 [PrimaryKey]
 public int Id { get; set; }
 ```
+##### Program.cs
 ```csharp
 _service.Delete(existingUser);
 ```
