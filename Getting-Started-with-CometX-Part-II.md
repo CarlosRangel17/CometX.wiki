@@ -1,9 +1,9 @@
 ### Overview 
-* [Data Access Demo - Full Sample](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#data-access-demo-full-sample)
+* [Data Access Demo - Full Sample](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#5-data-access-demo---full-sample)
      * [User.sql](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#usersql)
      * [User.cs](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#usercs) 
      * [Program.cs](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#programcs) 
-* [Demo Code - Full Explanation](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#demo-code-full-explanation)
+* [Demo Code - Full Explanation](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#6-demo-code---full-explanation)
     * [Define the 'User' domain class](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#define-the-user-domain-class)
     * [Begin using CometXService with Program.cs](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#begin-using-cometxservice-with-programcs)
     * [Retrieving 'User' domain record(s)](https://github.com/CarlosRangel17/CometX/wiki/Getting-Started-with-CometX-Part-II#retrieving-user-domain-records)
